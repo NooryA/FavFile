@@ -57,5 +57,5 @@
 #       - name: Upload VSIX artifact
 #         uses: actions/upload-artifact@v4
 #         with:
-#           name: favorite-files-vsix
+#           name: favfile-vsix
 #           path: "*.vsix"

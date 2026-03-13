@@ -56,14 +56,14 @@ async function addFavorite(
 
   if (!target) {
     vscode.window.showWarningMessage(
-      "Favorite Files: No file to add."
+      "FavFile: No file to add."
     );
     return;
   }
 
   if (!isSupportedUri(target)) {
     vscode.window.showWarningMessage(
-      "Favorite Files: This resource type cannot be favorited."
+      "FavFile: This resource type cannot be favorited."
     );
     return;
   }
@@ -71,7 +71,7 @@ async function addFavorite(
   const added = await store.add(scope, target);
   if (!added) {
     vscode.window.showInformationMessage(
-      `Favorite Files: Already in ${scope} favorites.`
+      `FavFile: Already in ${scope} favorites.`
     );
   }
 }
@@ -88,7 +88,7 @@ async function removeFavorite(
   const uri = vscode.window.activeTextEditor?.document.uri;
   if (!uri) {
     vscode.window.showWarningMessage(
-      "Favorite Files: No active file to remove."
+      "FavFile: No active file to remove."
     );
     return;
   }
@@ -103,7 +103,7 @@ async function removeFavorite(
     }
   } else {
     vscode.window.showWarningMessage(
-      "Favorite Files: Current file is not in favorites."
+      "FavFile: Current file is not in favorites."
     );
   }
 }
@@ -113,7 +113,7 @@ async function openFavorite(item: FavoriteFileItem): Promise<void> {
     await vscode.window.showTextDocument(item.uri, { preview: false });
   } catch {
     vscode.window.showWarningMessage(
-      `Favorite Files: Could not open "${item.label}". The file may have been moved or deleted.`
+      `FavFile: Could not open "${item.label}". The file may have been moved or deleted.`
     );
   }
 }
@@ -123,7 +123,7 @@ async function revealInExplorer(item: FavoriteFileItem): Promise<void> {
     await vscode.commands.executeCommand("revealInExplorer", item.uri);
   } catch {
     vscode.window.showWarningMessage(
-      "Favorite Files: Could not reveal file in Explorer."
+      "FavFile: Could not reveal file in Explorer."
     );
   }
 }
@@ -137,14 +137,14 @@ async function revealActiveInFavorites(
 
   if (!uri) {
     vscode.window.showWarningMessage(
-      "Favorite Files: No active file to reveal."
+      "FavFile: No active file to reveal."
     );
     return;
   }
 
   if (!store.containsInAny(uri)) {
     vscode.window.showInformationMessage(
-      "Favorite Files: Active file is not in favorites."
+      "FavFile: Active file is not in favorites."
     );
     return;
   }

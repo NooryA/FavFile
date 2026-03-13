@@ -1,4 +1,4 @@
-# Favorite Files
+# FavFile
 
 A Visual Studio Code extension that lets you favorite files and access them instantly from a dedicated sidebar.
 
@@ -19,17 +19,16 @@ A Visual Studio Code extension that lets you favorite files and access them inst
 
 | Command | Description |
 |---|---|
-| `Favorite Files: Add Current File` | Add the active editor's file to favorites |
-| `Add to Favorite Files` | Add a file from the Explorer context menu |
-| `Remove from Favorite Files` | Remove a file from favorites |
-| `Favorite Files: Reveal Active File in Favorites` | Select the active file in the Favorites tree |
-| `Favorite Files: Refresh` | Manually refresh the favorites list |
+| `FavFile: Add to Workspace` | Add the active file to workspace favorites |
+| `FavFile: Add to Global` | Add the active file to global favorites |
+| `FavFile: Remove from Favorites` | Remove a file from favorites |
+| `FavFile: Reveal Active File in Favorites` | Select the active file in the FavFile tree |
+| `FavFile: Refresh` | Manually refresh the favorites list |
 
 ## Configuration
 
 | Setting | Type | Default | Description |
 |---|---|---|---|
-| `favoriteFiles.scope` | `"global"` \| `"workspace"` | `"workspace"` | Where to persist favorites. `workspace` keeps them per-workspace; `global` shares across all workspaces. |
 | `favoriteFiles.showRelativePath` | `boolean` | `true` | Show workspace-relative path as a description next to each favorite. |
 | `favoriteFiles.sortOrder` | `"manual"` \| `"name"` | `"manual"` | Sort order. `manual` preserves insertion order; `name` sorts alphabetically. |
 
@@ -94,7 +93,7 @@ This produces a `.vsix` file you can install locally or share.
 ### Install locally
 
 ```bash
-code --install-extension favorite-files-0.1.0.vsix
+code --install-extension favfile-0.2.0.vsix
 ```
 
 ### Publish to VS Code Marketplace

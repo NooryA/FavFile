@@ -1,12 +1,12 @@
 {
-  "name": "favorite-files",
-  "displayName": "Favorite Files",
-  "description": "Favorite files and access them instantly from a dedicated sidebar.",
-  "version": "0.2.0",
+  "name": "favfile",
+  "displayName": "FavFile",
+  "description": "FavFile — favorite files and access them instantly from a dedicated sidebar.",
+  "version": "1.0.0",
   "publisher": "noor",
   "license": "MIT",
   "engines": {
-    "vscode": "^1.74.0"
+    "vscode": "^1.75.0"
   },
   "categories": [
     "Other"
@@ -23,35 +23,27 @@
     "url": ""
   },
   "main": "./dist/extension.js",
-  "activationEvents": [
-    "onView:favoriteFiles",
-    "onCommand:favoriteFiles.addToWorkspace",
-    "onCommand:favoriteFiles.addToGlobal",
-    "onCommand:favoriteFiles.removeFavorite",
-    "onCommand:favoriteFiles.revealActiveInFavorites",
-    "onCommand:favoriteFiles.refresh"
-  ],
   "contributes": {
     "views": {
       "explorer": [
         {
           "id": "favoriteFiles",
-          "name": "Favorite Files"
+          "name": "FavFile"
         }
       ]
     },
     "commands": [
       {
         "command": "favoriteFiles.addToWorkspace",
-        "title": "Add to Favorite Files (Workspace)"
+        "title": "FavFile: Add to Workspace"
       },
       {
         "command": "favoriteFiles.addToGlobal",
-        "title": "Add to Favorite Files (Global)"
+        "title": "FavFile: Add to Global"
       },
       {
         "command": "favoriteFiles.removeFavorite",
-        "title": "Remove from Favorite Files",
+        "title": "FavFile: Remove from Favorites",
         "icon": "$(trash)"
       },
       {
@@ -64,11 +56,11 @@
       },
       {
         "command": "favoriteFiles.revealActiveInFavorites",
-        "title": "Favorite Files: Reveal Active File in Favorites"
+        "title": "FavFile: Reveal Active File in Favorites"
       },
       {
         "command": "favoriteFiles.refresh",
-        "title": "Favorite Files: Refresh",
+        "title": "FavFile: Refresh",
         "icon": "$(refresh)"
       }
     ],
@@ -141,7 +133,7 @@
       ]
     },
     "configuration": {
-      "title": "Favorite Files",
+      "title": "FavFile",
       "properties": {
         "favoriteFiles.showRelativePath": {
           "type": "boolean",
