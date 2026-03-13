@@ -1,0 +1,186 @@
+{
+  "name": "favorite-files",
+  "displayName": "Favorite Files",
+  "description": "Favorite files and access them instantly from a dedicated sidebar.",
+  "version": "0.2.0",
+  "publisher": "noor",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "favorites",
+    "bookmarks",
+    "files",
+    "sidebar",
+    "productivity"
+  ],
+  "repository": {
+    "type": "git",
+    "url": ""
+  },
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onView:favoriteFiles",
+    "onCommand:favoriteFiles.addToWorkspace",
+    "onCommand:favoriteFiles.addToGlobal",
+    "onCommand:favoriteFiles.removeFavorite",
+    "onCommand:favoriteFiles.revealActiveInFavorites",
+    "onCommand:favoriteFiles.refresh"
+  ],
+  "contributes": {
+    "views": {
+      "explorer": [
+        {
+          "id": "favoriteFiles",
+          "name": "Favorite Files"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "favoriteFiles.addToWorkspace",
+        "title": "Add to Favorite Files (Workspace)"
+      },
+      {
+        "command": "favoriteFiles.addToGlobal",
+        "title": "Add to Favorite Files (Global)"
+      },
+      {
+        "command": "favoriteFiles.removeFavorite",
+        "title": "Remove from Favorite Files",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "favoriteFiles.openFavorite",
+        "title": "Open"
+      },
+      {
+        "command": "favoriteFiles.revealInExplorer",
+        "title": "Reveal in Explorer"
+      },
+      {
+        "command": "favoriteFiles.revealActiveInFavorites",
+        "title": "Favorite Files: Reveal Active File in Favorites"
+      },
+      {
+        "command": "favoriteFiles.refresh",
+        "title": "Favorite Files: Refresh",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "favoriteFiles.addToWorkspace",
+          "when": "resourceScheme == file",
+          "group": "navigation@100"
+        },
+        {
+          "command": "favoriteFiles.addToGlobal",
+          "when": "resourceScheme == file",
+          "group": "navigation@101"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "favoriteFiles.refresh",
+          "when": "view == favoriteFiles",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "favoriteFiles.openFavorite",
+          "when": "view == favoriteFiles && viewItem =~ /^favoriteFile/",
+          "group": "1_open@1"
+        },
+        {
+          "command": "favoriteFiles.revealInExplorer",
+          "when": "view == favoriteFiles && viewItem == favoriteFile",
+          "group": "1_open@2"
+        },
+        {
+          "command": "favoriteFiles.removeFavorite",
+          "when": "view == favoriteFiles && viewItem =~ /^favoriteFile/",
+          "group": "inline"
+        },
+        {
+          "command": "favoriteFiles.removeFavorite",
+          "when": "view == favoriteFiles && viewItem =~ /^favoriteFile/",
+          "group": "2_modify@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "favoriteFiles.addToWorkspace"
+        },
+        {
+          "command": "favoriteFiles.addToGlobal"
+        },
+        {
+          "command": "favoriteFiles.removeFavorite"
+        },
+        {
+          "command": "favoriteFiles.revealActiveInFavorites"
+        },
+        {
+          "command": "favoriteFiles.refresh"
+        },
+        {
+          "command": "favoriteFiles.openFavorite",
+          "when": "false"
+        },
+        {
+          "command": "favoriteFiles.revealInExplorer",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Favorite Files",
+      "properties": {
+        "favoriteFiles.showRelativePath": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the workspace-relative path as a description next to each favorite."
+        },
+        "favoriteFiles.sortOrder": {
+          "type": "string",
+          "enum": [
+            "manual",
+            "name"
+          ],
+          "default": "manual",
+          "description": "Sort order for favorites. 'manual' preserves insertion order; 'name' sorts alphabetically (case-insensitive)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "lint": "eslint src --ext ts",
+    "pretest": "tsc -p ./tsconfig.test.json",
+    "test": "vscode-test",
+    "package": "vsce package",
+    "vscode:prepublish": "node esbuild.mjs --production"
+  },
+  "devDependencies": {
+    "@types/glob": "^8.1.0",
+    "@types/mocha": "^10.0.6",
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.74.0",
+    "@vscode/test-cli": "^0.0.10",
+    "@vscode/test-electron": "^2.4.1",
+    "@vscode/vsce": "^3.2.0",
+    "esbuild": "^0.24.0",
+    "eslint": "^9.0.0",
+    "glob": "^13.0.6",
+    "mocha": "^10.7.0",
+    "typescript": "^5.5.0"
+  }
+}

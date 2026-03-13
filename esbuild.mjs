@@ -1,0 +1,33 @@
+import * as esbuild from "esbuild";
+
+const isProduction = process.argv.includes("--production");
+const isWatch = process.argv.includes("--watch");
+
+/** @type {esbuild.BuildOptions} */
+const buildOptions = {
+  entryPoints: ["src/extension.ts"],
+  bundle: true,
+  outfile: "dist/extension.js",
+  external: ["vscode"],
+  format: "cjs",
+  platform: "node",
+  target: "node18",
+  sourcemap: !isProduction,
+  minify: isProduction,
+  logLevel: "info",
+};
+
+async function main() {
+  if (isWatch) {
+    const ctx = await esbuild.context(buildOptions);
+    await ctx.watch();
+    console.log("Watching for changes...");
+  } else {
+    await esbuild.build(buildOptions);
+  }
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});
