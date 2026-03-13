@@ -1,43 +1,42 @@
 # FavFile
 
-A Visual Studio Code extension that lets you favorite files and access them instantly from a dedicated sidebar.
+A Visual Studio Code extension that lets you favorite files and open them quickly from the Explorer sidebar.
 
 ## Features
 
-- **Dedicated sidebar** with a star icon in the Activity Bar
-- **Add favorites** from the Command Palette, Explorer context menu, or editor title bar
-- **Remove favorites** from the tree context menu or Command Palette
-- **Click to open** any favorited file instantly
-- **Reveal in Explorer** to jump to a favorite in the file tree
-- **Missing file handling** — files that no longer exist are marked with a warning icon and can still be removed
-- **Configurable scope** — persist favorites globally or per-workspace
-- **Sort order** — manual (insertion order) or alphabetical
+- **FavFile view in Explorer** — A section in the Explorer sidebar (with Outline and Timeline) with two collapsible groups: **Workspace** and **Global**
+- **Add to Workspace or Global** — From the Command Palette or by right‑clicking a file in the Explorer
+- **Remove favorites** — From the FavFile tree context menu or Command Palette
+- **Click to open** any favorited file
+- **Reveal in Explorer** — From the tree context menu on a favorite
+- **Missing file handling** — Files that no longer exist are marked with a warning icon and can still be removed
+- **Sort order** — Manual (insertion order) or alphabetical
 - **Multi-root workspace** support using stable URI identity
-- **No duplicates** — adding the same file twice is a no-op
+- **No duplicates** — Adding the same file to the same section again is a no-op
 
 ## Commands
 
-| Command | Description |
-|---|---|
-| `FavFile: Add to Workspace` | Add the active file to workspace favorites |
-| `FavFile: Add to Global` | Add the active file to global favorites |
-| `FavFile: Remove from Favorites` | Remove a file from favorites |
+| Command                                    | Description                                |
+| ------------------------------------------ | ------------------------------------------ |
+| `FavFile: Add to Workspace`                | Add the active file to workspace favorites |
+| `FavFile: Add to Global`                   | Add the active file to global favorites    |
+| `FavFile: Remove from Favorites`           | Remove a file from favorites               |
 | `FavFile: Reveal Active File in Favorites` | Select the active file in the FavFile tree |
-| `FavFile: Refresh` | Manually refresh the favorites list |
+| `FavFile: Refresh`                         | Manually refresh the list                  |
 
 ## Configuration
 
-| Setting | Type | Default | Description |
-|---|---|---|---|
-| `favoriteFiles.showRelativePath` | `boolean` | `true` | Show workspace-relative path as a description next to each favorite. |
-| `favoriteFiles.sortOrder` | `"manual"` \| `"name"` | `"manual"` | Sort order. `manual` preserves insertion order; `name` sorts alphabetically. |
+| Setting                          | Type                   | Default    | Description                                                                  |
+| -------------------------------- | ---------------------- | ---------- | ---------------------------------------------------------------------------- |
+| `favoriteFiles.showRelativePath` | `boolean`              | `true`     | Show workspace-relative path next to each favorite.                          |
+| `favoriteFiles.sortOrder`        | `"manual"` \| `"name"` | `"manual"` | Sort order. `manual` preserves insertion order; `name` sorts alphabetically. |
 
 ## Development
 
 ### Prerequisites
 
 - Node.js 18+
-- VS Code 1.74+
+- VS Code 1.75+
 
 ### Setup
 
@@ -62,9 +61,9 @@ npm run watch
 ### Run in Extension Development Host
 
 1. Open the `FavFile` folder in VS Code
-2. Press `F5` (or go to Run > Start Debugging)
-3. A new VS Code window opens with the extension loaded
-4. Look for the star icon in the Activity Bar
+2. Press `F5` (or Run > Start Debugging)
+3. In the new window, open the **Explorer** (file icon in the sidebar)
+4. Scroll to the **FavFile** section at the bottom (Workspace and Global groups)
 
 ### Run Tests
 
@@ -72,7 +71,7 @@ npm run watch
 npm test
 ```
 
-This compiles the test TypeScript and runs integration tests inside a VS Code instance via `@vscode/test-electron`.
+Runs integration tests in a VS Code instance via `@vscode/test-electron`.
 
 ### Lint
 
@@ -87,23 +86,3 @@ npm run lint
 ```bash
 npm run package
 ```
-
-This produces a `.vsix` file you can install locally or share.
-
-### Install locally
-
-```bash
-code --install-extension favfile-0.2.0.vsix
-```
-
-### Publish to VS Code Marketplace
-
-1. Create a publisher at https://marketplace.visualstudio.com/manage
-2. Set the `publisher` field in `package.json`
-3. Get a Personal Access Token from Azure DevOps
-4. Login: `npx vsce login <publisher>`
-5. Publish: `npx vsce publish`
-
-## License
-
-MIT
