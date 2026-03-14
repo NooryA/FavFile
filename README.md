@@ -1,6 +1,13 @@
-# FavFile
+<p align="center">
+  <img width="480" height="446" alt="Image" src="https://github.com/user-attachments/assets/c1d501c8-9629-4b62-ab4f-60fe43251e92" />
+</p>
 
-A Visual Studio Code extension that lets you favorite files and open them quickly from the Explorer sidebar.
+<h1 align="center">FavFile</h1>
+
+**A Visual Studio Code extension that lets you favorite files and open them quickly from the Explorer sidebar.**
+
+
+https://github.com/user-attachments/assets/b1f3dd78-41c6-4a47-85e9-54a1713f56a2
 
 ## Features
 
