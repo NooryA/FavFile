@@ -31,12 +31,14 @@ suite("FavoritesProvider", () => {
   let FavoritesProvider: typeof import("../../src/favorites/FavoritesProvider").FavoritesProvider;
   let FavoriteGroupItem: typeof import("../../src/favorites/FavoriteGroupItem").FavoriteGroupItem;
   let FavoriteFileItem: typeof import("../../src/favorites/FavoriteFileItem").FavoriteFileItem;
+  let FavoriteFolderItem: typeof import("../../src/favorites/FavoriteFolderItem").FavoriteFolderItem;
 
   suiteSetup(async () => {
     FavoritesStore = (await import("../../src/favorites/FavoritesStore")).FavoritesStore;
     FavoritesProvider = (await import("../../src/favorites/FavoritesProvider")).FavoritesProvider;
     FavoriteGroupItem = (await import("../../src/favorites/FavoriteGroupItem")).FavoriteGroupItem;
     FavoriteFileItem = (await import("../../src/favorites/FavoriteFileItem")).FavoriteFileItem;
+    FavoriteFolderItem = (await import("../../src/favorites/FavoriteFolderItem")).FavoriteFolderItem;
   });
 
   test("root returns two group items", async () => {
@@ -132,6 +134,32 @@ suite("FavoritesProvider", () => {
     const children = await provider.getChildren(roots[0]);
     assert.ok(children[0].command);
     assert.strictEqual(children[0].command?.command, "favoriteFiles.openFavorite");
+  });
+
+  test("folder items have correct label from folder name", async () => {
+    const ctx = makeStubContext();
+    const store = new FavoritesStore(ctx);
+    const provider = new FavoritesProvider(store);
+
+    await store.add("workspace", vscode.Uri.file("/project/src"), "folder");
+    const roots = await provider.getChildren();
+    const children = await provider.getChildren(roots[0]);
+
+    assert.ok(children[0] instanceof FavoriteFolderItem);
+    assert.strictEqual(children[0].label, "src");
+  });
+
+  test("getParent returns group for folder items", async () => {
+    const ctx = makeStubContext();
+    const store = new FavoritesStore(ctx);
+    const provider = new FavoritesProvider(store);
+
+    await store.add("workspace", vscode.Uri.file("/fooFolder"), "folder");
+    const roots = await provider.getChildren();
+    const children = await provider.getChildren(roots[0]);
+    const parent = provider.getParent(children[0]);
+
+    assert.strictEqual(parent, roots[0]);
   });
 
   test("getParent returns group for file items", async () => {

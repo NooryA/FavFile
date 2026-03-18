@@ -5,6 +5,7 @@ import { getFileName, getRelativePath } from "../utils/pathUtils";
 export class FavoriteFileItem extends vscode.TreeItem {
   public readonly uri: vscode.Uri;
   public readonly scope: Scope;
+  public readonly kind: "file" = "file";
 
   constructor(uri: vscode.Uri, scope: Scope, missing: boolean) {
     const fileName = getFileName(uri);

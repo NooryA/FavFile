@@ -2,9 +2,14 @@ import * as vscode from "vscode";
 import { FavoritesStore, Scope } from "./FavoritesStore";
 import { FavoriteGroupItem } from "./FavoriteGroupItem";
 import { FavoriteFileItem } from "./FavoriteFileItem";
+import { FavoriteFolderItem } from "./FavoriteFolderItem";
 import { fileExists, getFileName } from "../utils/pathUtils";
 
-export type FavTreeItem = FavoriteGroupItem | FavoriteFileItem;
+export type FavTreeItem =
+  | FavoriteGroupItem
+  | FavoriteFileItem
+  | FavoriteFolderItem;
+type FavLeafItem = FavoriteFileItem | FavoriteFolderItem;
 
 type SortOrder = "manual" | "name";
 
@@ -18,7 +23,7 @@ export class FavoritesProvider
   private readonly workspaceGroup = new FavoriteGroupItem("workspace");
   private readonly globalGroup = new FavoriteGroupItem("global");
 
-  private fileItems: FavoriteFileItem[] = [];
+  private favoriteItems: FavLeafItem[] = [];
 
   constructor(private readonly store: FavoritesStore) {
     store.onDidChange(() => this.refresh());
@@ -33,7 +38,10 @@ export class FavoritesProvider
   }
 
   getParent(element: FavTreeItem): FavTreeItem | undefined {
-    if (element instanceof FavoriteFileItem) {
+    if (
+      element instanceof FavoriteFileItem ||
+      element instanceof FavoriteFolderItem
+    ) {
       return element.scope === "workspace"
         ? this.workspaceGroup
         : this.globalGroup;
@@ -43,31 +51,42 @@ export class FavoritesProvider
 
   async getChildren(element?: FavTreeItem): Promise<FavTreeItem[]> {
     if (!element) {
-      this.fileItems = [];
+      this.favoriteItems = [];
       return [this.workspaceGroup, this.globalGroup];
     }
 
     if (element instanceof FavoriteGroupItem) {
-      return this.buildFileItems(element.scope);
+      return this.buildFavoriteItems(element.scope);
     }
 
     return [];
   }
 
-  findItemByUri(uri: vscode.Uri): FavoriteFileItem | undefined {
+  findItemByUri(uri: vscode.Uri): FavLeafItem | undefined {
     const uriStr = uri.toString();
-    return this.fileItems.find((item) => item.uri.toString() === uriStr);
+    return this.favoriteItems.find((item) => item.uri.toString() === uriStr);
   }
 
-  private async buildFileItems(scope: Scope): Promise<FavoriteFileItem[]> {
-    const uris = this.store.getAll(scope);
-    const existenceChecks = await Promise.all(
-      uris.map((uri) => fileExists(uri))
+  private async buildFavoriteItems(scope: Scope): Promise<FavLeafItem[]> {
+    const [fileUris, folderUris] = await Promise.all([
+      this.store.getAll(scope, "file"),
+      this.store.getAll(scope, "folder"),
+    ]);
+
+    const [fileExistence, folderExistence] = await Promise.all([
+      Promise.all(fileUris.map((uri) => fileExists(uri))),
+      Promise.all(folderUris.map((uri) => fileExists(uri))),
+    ]);
+
+    const fileItems = fileUris.map(
+      (uri, i) => new FavoriteFileItem(uri, scope, !fileExistence[i])
+    );
+    const folderItems = folderUris.map(
+      (uri, i) =>
+        new FavoriteFolderItem(uri, scope, !folderExistence[i])
     );
 
-    const items = uris.map(
-      (uri, i) => new FavoriteFileItem(uri, scope, !existenceChecks[i])
-    );
+    const items: FavLeafItem[] = [...folderItems, ...fileItems];
 
     const sortOrder = vscode.workspace
       .getConfiguration("favoriteFiles")
@@ -81,7 +100,7 @@ export class FavoritesProvider
       });
     }
 
-    this.fileItems.push(...items);
+    this.favoriteItems.push(...items);
     return items;
   }
 

@@ -1,7 +1,8 @@
 import * as vscode from "vscode";
-import { FavoritesStore, Scope } from "../favorites/FavoritesStore";
+import { FavoriteKind, FavoritesStore, Scope } from "../favorites/FavoritesStore";
 import { FavoritesProvider, FavTreeItem } from "../favorites/FavoritesProvider";
 import { FavoriteFileItem } from "../favorites/FavoriteFileItem";
+import { FavoriteFolderItem } from "../favorites/FavoriteFolderItem";
 import { isSupportedUri } from "../utils/pathUtils";
 
 export function registerCommands(
@@ -23,17 +24,19 @@ export function registerCommands(
 
     vscode.commands.registerCommand(
       "favoriteFiles.removeFavorite",
-      (item?: FavoriteFileItem) => removeFavorite(store, item)
+      (item?: FavoriteFileItem | FavoriteFolderItem) =>
+        removeFavorite(store, item)
     ),
 
     vscode.commands.registerCommand(
       "favoriteFiles.openFavorite",
-      (item: FavoriteFileItem) => openFavorite(item)
+      (item: FavoriteFileItem | FavoriteFolderItem) => openFavorite(item)
     ),
 
     vscode.commands.registerCommand(
       "favoriteFiles.revealInExplorer",
-      (item: FavoriteFileItem) => revealInExplorer(item)
+      (item: FavoriteFileItem | FavoriteFolderItem) =>
+        revealInExplorer(item)
     ),
 
     vscode.commands.registerCommand(
@@ -56,7 +59,7 @@ async function addFavorite(
 
   if (!target) {
     vscode.window.showWarningMessage(
-      "FavFile: No file to add."
+      "FavFile: No resource to add."
     );
     return;
   }
@@ -68,7 +71,8 @@ async function addFavorite(
     return;
   }
 
-  const added = await store.add(scope, target);
+  const kind = await resolveKind(target);
+  const added = await store.add(scope, target, kind);
   if (!added) {
     vscode.window.showInformationMessage(
       `FavFile: Already in ${scope} favorites.`
@@ -78,17 +82,17 @@ async function addFavorite(
 
 async function removeFavorite(
   store: FavoritesStore,
-  item?: FavoriteFileItem
+  item?: FavoriteFileItem | FavoriteFolderItem
 ): Promise<void> {
   if (item) {
-    await store.remove(item.scope, item.uri);
+    await store.remove(item.scope, item.uri, item.kind);
     return;
   }
 
   const uri = vscode.window.activeTextEditor?.document.uri;
   if (!uri) {
     vscode.window.showWarningMessage(
-      "FavFile: No active file to remove."
+      "FavFile: No active resource to remove."
     );
     return;
   }
@@ -98,7 +102,10 @@ async function removeFavorite(
     await store.remove(scope, uri);
     // Also remove from the other scope if present
     const other: Scope = scope === "workspace" ? "global" : "workspace";
-    if (store.contains(other, uri)) {
+    if (
+      store.contains(other, uri, "file") ||
+      store.contains(other, uri, "folder")
+    ) {
       await store.remove(other, uri);
     }
   } else {
@@ -108,8 +115,18 @@ async function removeFavorite(
   }
 }
 
-async function openFavorite(item: FavoriteFileItem): Promise<void> {
+async function openFavorite(
+  item: FavoriteFileItem | FavoriteFolderItem
+): Promise<void> {
   try {
+    if (item instanceof FavoriteFolderItem) {
+      await vscode.commands.executeCommand(
+        "revealInExplorer",
+        item.uri
+      );
+      return;
+    }
+
     await vscode.window.showTextDocument(item.uri, { preview: false });
   } catch {
     vscode.window.showWarningMessage(
@@ -118,12 +135,14 @@ async function openFavorite(item: FavoriteFileItem): Promise<void> {
   }
 }
 
-async function revealInExplorer(item: FavoriteFileItem): Promise<void> {
+async function revealInExplorer(
+  item: FavoriteFileItem | FavoriteFolderItem
+): Promise<void> {
   try {
     await vscode.commands.executeCommand("revealInExplorer", item.uri);
   } catch {
     vscode.window.showWarningMessage(
-      "FavFile: Could not reveal file in Explorer."
+      "FavFile: Could not reveal resource in Explorer."
     );
   }
 }
@@ -157,5 +176,15 @@ async function revealActiveInFavorites(
       focus: true,
       expand: true,
     });
+  }
+}
+
+async function resolveKind(uri: vscode.Uri): Promise<FavoriteKind> {
+  try {
+    const stat = await vscode.workspace.fs.stat(uri);
+    return stat.type === vscode.FileType.Directory ? "folder" : "file";
+  } catch {
+    // If it doesn't exist, fall back to file so behavior stays compatible.
+    return "file";
   }
 }

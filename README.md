@@ -4,30 +4,29 @@
 
 <h1 align="center">FavFile</h1>
 
-**A Visual Studio Code extension that lets you favorite files and open them quickly from the Explorer sidebar.**
-
+**A Visual Studio Code extension that lets you favorite files and folders and open them quickly from the Explorer sidebar.**
 
 https://github.com/user-attachments/assets/b1f3dd78-41c6-4a47-85e9-54a1713f56a2
 
 ## Features
 
 - **FavFile view in Explorer** — A section in the Explorer sidebar (with Outline and Timeline) with two collapsible groups: **Workspace** and **Global**
-- **Add to Workspace or Global** — From the Command Palette or by right‑clicking a file in the Explorer
+- **Add to Workspace or Global** — From the Command Palette or by right‑clicking a file or folder in the Explorer
 - **Remove favorites** — From the FavFile tree context menu or Command Palette
-- **Click to open** any favorited file
+- **Click to open** any favorited file or folder
 - **Reveal in Explorer** — From the tree context menu on a favorite
-- **Missing file handling** — Files that no longer exist are marked with a warning icon and can still be removed
+- **Missing resource handling** — Resources that no longer exist are marked with a warning icon and can still be removed
 - **Sort order** — Manual (insertion order) or alphabetical
 - **Multi-root workspace** support using stable URI identity
-- **No duplicates** — Adding the same file to the same section again is a no-op
+- **No duplicates** — Adding the same resource to the same section again is a no-op
 
 ## Commands
 
 | Command                                    | Description                                |
 | ------------------------------------------ | ------------------------------------------ |
-| `FavFile: Add to Workspace`                | Add the active file to workspace favorites |
-| `FavFile: Add to Global`                   | Add the active file to global favorites    |
-| `FavFile: Remove from Favorites`           | Remove a file from favorites               |
+| `FavFile: Add to Workspace`                | Add the active resource (file/folder) to workspace favorites |
+| `FavFile: Add to Global`                   | Add the active resource (file/folder) to global favorites    |
+| `FavFile: Remove from Favorites`           | Remove a resource from favorites          |
 | `FavFile: Reveal Active File in Favorites` | Select the active file in the FavFile tree |
 | `FavFile: Refresh`                         | Manually refresh the list                  |
 
@@ -48,7 +47,7 @@ https://github.com/user-attachments/assets/b1f3dd78-41c6-4a47-85e9-54a1713f56a2
 ### Setup
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/NooryA/FavFile
 cd FavFile
 npm install
 ```
